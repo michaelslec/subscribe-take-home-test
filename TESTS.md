@@ -27,7 +27,7 @@ Each item needs a decision before its test. Record the decision as an assumption
 - [ ] Extra spaces and tabs between words
 - [x] Blank lines and a missing final newline
 - [ ] Prices without two decimal places: `12`, `12.5`, `.50`
-- [ ] Invalid lines: no `at`, no quantity, negative or non-numeric values
+- [x] Invalid lines: no `at`, no quantity, negative or non-numeric values
 - [ ] Empty basket prints `Sales Taxes: 0.00` and `Total: 0.00`
 - [ ] Large quantities and prices keep exact cents
 

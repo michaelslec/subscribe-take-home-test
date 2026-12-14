@@ -159,4 +159,12 @@ class BasketInputTest < Minitest::Test
       Total: 42.32
     RECEIPT
   end
+
+  def test_counts_blank_lines_in_line_numbers
+    assert_rejected "\n1 book at 12.49\n   \n0 music CD at 14.99", <<~ERROR
+      Error: 1 invalid line
+      Each line must be "<quantity> <product> at <price>", with a quantity of 1 or more and a price like 12.49.
+      Line 4: 0 music CD at 14.99
+    ERROR
+  end
 end
