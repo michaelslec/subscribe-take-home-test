@@ -15,7 +15,7 @@ EXEMPT_PRODUCTS = [
 
 # Data definitions
 
-# A Quantity is an Integer >= 0.
+# A Quantity is an Integer >= 1.
 
 # Cents is an Integer >= 0.
 
@@ -40,11 +40,15 @@ Charge = Data.define(:quantity, :import_status, :description, :tax, :total)
 
 # Functions
 
-# String -> Purchase
+# String -> Purchase or nil
 # Read one input line such as "1 music CD at 10.00".
+# Return nil when the line does not fit that format.
 def parse_line(line)
-  quantity, imported, description, dollars, cents =
-    line.match(/\A(\d+) (imported )?(.+) at (\d+)\.(\d\d)\z/).captures
+  match = line.match(/\A([1-9]\d*) (imported )?(.+) at (\d+)\.(\d\d)\z/)
+  return nil unless match
+
+  quantity, imported, description, dollars, cents = match.captures
+  return nil if description == 'imported'
 
   Purchase.new(
     quantity: Integer(quantity, 10),

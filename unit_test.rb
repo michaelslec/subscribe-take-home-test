@@ -26,6 +26,20 @@ class ParseLineTest < Minitest::Test
       shelf_price: 10_00
     ), parse_line('1 imported box of chocolates at 10.00')
   end
+
+  def test_rejects_malformed_lines
+    [
+      '0 music CD at 14.99',   # quantity 0
+      '-1 music CD at 14.99',  # negative quantity
+      'one music CD at 14.99', # non-number quantity
+      '1 music CD at -14.99',  # negative price
+      '1 music CD at abc',     # non-number price
+      '1 music CD at 12.499',  # sub-cent price
+      '1 music CD 14.99',      # no "at"
+      '1 at 14.99',            # missing product name
+      '1 imported at 14.99'    # only the import marker
+    ].each { |line| assert_nil parse_line(line), line }
+  end
 end
 
 class TaxPercentTest < Minitest::Test
