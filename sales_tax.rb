@@ -31,11 +31,12 @@ EXEMPT_PRODUCTS = [
 Purchase = Data.define(:quantity, :import_status, :description, :shelf_price)
 
 # A Charge is an item after tax.
-# - quantity:    Quantity
-# - description: String
-# - tax:         Cents, the tax for all units
-# - total:       Cents, the price of all units, tax included
-Charge = Data.define(:quantity, :description, :tax, :total)
+# - quantity:      Quantity
+# - import_status: ImportStatus
+# - description:   String
+# - tax:           Cents, the tax for all units
+# - total:         Cents, the price of all units, tax included
+Charge = Data.define(:quantity, :import_status, :description, :tax, :total)
 
 # Functions
 
@@ -63,6 +64,7 @@ def charge(purchase)
 
   Charge.new(
     quantity: purchase.quantity,
+    import_status: purchase.import_status,
     description: purchase.description,
     tax: purchase.quantity * unit_tax,
     total: purchase.quantity * (purchase.shelf_price + unit_tax)
@@ -74,7 +76,10 @@ end
 def receipt(charges)
   money = ->(cents) { format('%d.%02d', *cents.divmod(100)) }
 
-  lines = charges.map { |c| "#{c.quantity} #{c.description}: #{money.call(c.total)}" }
+  lines = charges.map do |c|
+    name = c.import_status == :imported ? "imported #{c.description}" : c.description
+    "#{c.quantity} #{name}: #{money.call(c.total)}"
+  end
   lines << "Sales Taxes: #{money.call(charges.sum(&:tax))}"
   lines << "Total: #{money.call(charges.sum(&:total))}"
 

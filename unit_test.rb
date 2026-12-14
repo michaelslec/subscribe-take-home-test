@@ -30,8 +30,9 @@ end
 
 class ChargeTest < Minitest::Test
   def test_basic_tax_on_domestic_taxable_purchase
-    assert_equal Charge.new(quantity: 1, description: 'music CD', tax: 1_00, total: 11_00),
-                 charge(one_music_cd_at(10_00))
+    assert_equal Charge.new(
+      quantity: 1, import_status: :domestic, description: 'music CD', tax: 1_00, total: 11_00
+    ), charge(one_music_cd_at(10_00))
   end
 
   def test_basic_tax_rounds_up_at_five_cent_boundaries
@@ -43,7 +44,9 @@ class ChargeTest < Minitest::Test
   def test_exempt_purchase_has_no_tax
     book = Purchase.new(quantity: 1, import_status: :domestic, description: 'book', shelf_price: 12_49)
 
-    assert_equal Charge.new(quantity: 1, description: 'book', tax: 0, total: 12_49), charge(book)
+    assert_equal Charge.new(
+      quantity: 1, import_status: :domestic, description: 'book', tax: 0, total: 12_49
+    ), charge(book)
   end
 
   def test_import_duty_on_exempt_purchase
@@ -64,12 +67,26 @@ end
 
 class ReceiptTest < Minitest::Test
   def test_one_charge
-    charges = [Charge.new(quantity: 1, description: 'music CD', tax: 1_00, total: 11_00)]
+    charges = [
+      Charge.new(quantity: 1, import_status: :domestic, description: 'music CD', tax: 1_00, total: 11_00)
+    ]
 
     assert_equal <<~RECEIPT, receipt(charges)
       1 music CD: 11.00
       Sales Taxes: 1.00
       Total: 11.00
+    RECEIPT
+  end
+
+  def test_imported_charge_prints_imported_marker
+    charges = [
+      Charge.new(quantity: 1, import_status: :imported, description: 'box of chocolates', tax: 50, total: 10_50)
+    ]
+
+    assert_equal <<~RECEIPT, receipt(charges)
+      1 imported box of chocolates: 10.50
+      Sales Taxes: 0.50
+      Total: 10.50
     RECEIPT
   end
 end

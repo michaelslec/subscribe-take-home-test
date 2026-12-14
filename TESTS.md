@@ -10,7 +10,7 @@ Add a line when you think of a case. Tick it when its test passes. Delete it whe
 - [x] One domestic taxable item at 10%, no rounding: `1 music CD at 10.00` gives `11.00`, tax `1.00`
 - [x] Tax rounds up to 5¢: `1 music CD at 14.99` gives `16.49`, tax `1.50`
 - [x] Exempt item at 0%: `1 book at 12.49` gives `12.49`, tax `0.00`
-- [ ] Imported exempt item at 5%: `1 imported box of chocolates at 10.00` gives `10.50`, tax `0.50`
+- [x] Imported exempt item at 5%: `1 imported box of chocolates at 10.00` gives `10.50`, tax `0.50`
 - [ ] Imported taxable item at 15%: `1 imported bottle of perfume at 47.50` gives `54.65`, tax `7.15`
 - [ ] Quantity rounds per unit: `3 imported boxes of chocolates at 11.25` gives `35.55`, tax `1.80`
 - [ ] Sample basket 1
