@@ -1,0 +1,52 @@
+# frozen_string_literal: true
+
+# Constants
+
+BASIC_TAX_PERCENT = 10
+IMPORT_DUTY_PERCENT = 5
+TAX_INCREMENT_CENTS = 5 # Round tax up to a multiple of this amount.
+EXEMPT_PRODUCTS = [
+  'book',
+  'chocolate bar',
+  'box of chocolates',
+  'boxes of chocolates',
+  'packet of headache pills'
+].freeze
+
+# Data definitions
+
+# A Quantity is an Integer >= 0.
+
+# Cents is an Integer >= 0.
+
+# An ImportStatus is one of:
+# - :domestic
+# - :imported
+
+# A Purchase is an item before tax.
+# - quantity:      Quantity
+# - import_status: ImportStatus
+# - description:   String
+# - shelf_price:   Cents, the price of one unit
+Purchase = Data.define(:quantity, :import_status, :description, :shelf_price)
+
+# A Charge is an item after tax.
+# - quantity:    Quantity
+# - description: String
+# - tax:         Cents, the tax for all units
+# - total:       Cents, the price of all units, tax included
+Charge = Data.define(:quantity, :description, :tax, :total)
+
+# Functions
+
+# Purchase -> Charge
+# Compute the tax and the tax-included total for a purchase.
+def charge(purchase)
+  unit_tax = purchase.shelf_price * BASIC_TAX_PERCENT / 100
+  Charge.new(
+    quantity: purchase.quantity,
+    description: purchase.description,
+    tax: purchase.quantity * unit_tax,
+    total: purchase.quantity * (purchase.shelf_price + unit_tax)
+  )
+end
