@@ -62,7 +62,7 @@ end
 # Purchase -> Integer
 # The combined tax rate for a purchase, in percent.
 def tax_percent(purchase)
-  rate = EXEMPT_PRODUCTS.include?(purchase.description) ? 0 : BASIC_TAX_PERCENT
+  rate = EXEMPT_PRODUCTS.include?(purchase.description.downcase) ? 0 : BASIC_TAX_PERCENT
   rate += IMPORT_DUTY_PERCENT if purchase.import_status == :imported
   rate
 end

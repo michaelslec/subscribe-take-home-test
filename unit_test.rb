@@ -58,6 +58,12 @@ class TaxPercentTest < Minitest::Test
     assert_equal 0, tax_percent(book)
   end
 
+  def test_exempt_name_ignores_capitalization
+    book = Purchase.new(quantity: 1, import_status: :domestic, description: 'Book', shelf_price: 12_49)
+
+    assert_equal 0, tax_percent(book)
+  end
+
   def test_domestic_taxable_purchase
     music_cd = Purchase.new(quantity: 1, import_status: :domestic, description: 'music CD', shelf_price: 14_99)
 

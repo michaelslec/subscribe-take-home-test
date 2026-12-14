@@ -21,7 +21,7 @@ Add a line when you think of a case. Tick it when its test passes. Delete it whe
 
 Each item needs a decision before its test. Record the decision as an assumption in the README.
 
-- [ ] Product names ignore capitalization: `1 Book at 12.49` is exempt, and the receipt keeps `Book`
+- [x] Product names ignore capitalization: `1 Book at 12.49` is exempt, and the receipt keeps `Book`
 - [ ] The import marker ignores capitalization: `1 Imported book at 10.00` is imported
 - [ ] The import marker can appear anywhere: `1 box of imported chocolates at 11.25` is imported
 - [x] Extra spaces and tabs between words
