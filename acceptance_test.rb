@@ -54,3 +54,15 @@ class BuyOneDomesticExemptItemTest < Minitest::Test
     RECEIPT
   end
 end
+
+class BuyOneImportedExemptItemTest < Minitest::Test
+  include Checkout
+
+  def test_import_duty_applies_to_exempt_goods
+    assert_checkout "1 imported box of chocolates at 10.00\n", <<~RECEIPT
+      1 imported box of chocolates: 10.50
+      Sales Taxes: 0.50
+      Total: 10.50
+    RECEIPT
+  end
+end
