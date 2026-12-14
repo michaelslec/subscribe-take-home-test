@@ -3,7 +3,7 @@
 require 'minitest/autorun'
 require 'open3'
 
-# Acceptance tests: one class per scenario.
+# Acceptance tests: one class per kind of purchase, one test per scenario.
 # Each test runs the real program: basket text in, receipt out.
 
 # Run sales_tax.rb with a basket on standard input.
@@ -19,34 +19,26 @@ module Checkout
   end
 end
 
-class BuyOneDomesticTaxableItemTest < Minitest::Test
+class DomesticPurchaseTest < Minitest::Test
   include Checkout
 
-  def test_receipt_includes_basic_tax
+  def test_taxable_item
     assert_checkout "1 music CD at 10.00\n", <<~RECEIPT
       1 music CD: 11.00
       Sales Taxes: 1.00
       Total: 11.00
     RECEIPT
   end
-end
 
-class BuyOneItemWithTaxRoundedUpTest < Minitest::Test
-  include Checkout
-
-  def test_tax_rounds_up_to_five_cents
+  def test_tax_rounds_up
     assert_checkout "1 music CD at 14.99\n", <<~RECEIPT
       1 music CD: 16.49
       Sales Taxes: 1.50
       Total: 16.49
     RECEIPT
   end
-end
 
-class BuyOneDomesticExemptItemTest < Minitest::Test
-  include Checkout
-
-  def test_book_has_no_sales_tax
+  def test_exempt_item
     assert_checkout "1 book at 12.49\n", <<~RECEIPT
       1 book: 12.49
       Sales Taxes: 0.00
@@ -55,34 +47,26 @@ class BuyOneDomesticExemptItemTest < Minitest::Test
   end
 end
 
-class BuyOneImportedExemptItemTest < Minitest::Test
+class ImportedPurchaseTest < Minitest::Test
   include Checkout
 
-  def test_import_duty_applies_to_exempt_goods
+  def test_exempt_item
     assert_checkout "1 imported box of chocolates at 10.00\n", <<~RECEIPT
       1 imported box of chocolates: 10.50
       Sales Taxes: 0.50
       Total: 10.50
     RECEIPT
   end
-end
 
-class BuyOneImportedTaxableItemTest < Minitest::Test
-  include Checkout
-
-  def test_basic_tax_and_import_duty_combine
+  def test_taxable_item
     assert_checkout "1 imported bottle of perfume at 47.50\n", <<~RECEIPT
       1 imported bottle of perfume: 54.65
       Sales Taxes: 7.15
       Total: 54.65
     RECEIPT
   end
-end
 
-class BuySeveralUnitsOfOneItemTest < Minitest::Test
-  include Checkout
-
-  def test_tax_rounds_per_unit
+  def test_several_units
     assert_checkout "3 imported boxes of chocolates at 11.25\n", <<~RECEIPT
       3 imported boxes of chocolates: 35.55
       Sales Taxes: 1.80

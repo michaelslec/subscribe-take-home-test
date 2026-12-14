@@ -2,7 +2,7 @@
 
 Add a line when you think of a case. Tick it when its test passes. Delete it when it no longer matters.
 
-- **Acceptance** (`acceptance_test.rb`): tests the whole system, from basket text in to receipt out. One class per scenario.
+- **Acceptance** (`acceptance_test.rb`): tests the whole system, from basket text in to receipt out. One class per kind of purchase, one test per scenario.
 - **Unit** (`unit_test.rb`): tests one function in the sequence `parse_line`, `charge`, `receipt`. One class per function.
 
 ## Acceptance
