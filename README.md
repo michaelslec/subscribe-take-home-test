@@ -4,20 +4,23 @@ Reads a shopping basket on standard input and prints a receipt with sales tax an
 
 ## Quick start
 
-Requires Ruby 3.3 or later (developed on 4.0.10). Ruby ships with `bigdecimal`. Since Ruby 3.4 it is a bundled gem, so the Gemfile lists it for Bundler.
+Use Ruby 4.x with Bundler. The `.ruby-version` file selects Ruby 4.0.10 for version managers that support it. Ruby ships with `bigdecimal`, and Bundler uses the version in `Gemfile.lock`.
 
 ```sh
+# From the project directory
+ruby --version
+bundle install
+
 # Run one basket file
-ruby sales_tax.rb < samples/basket3.txt
+bundle exec ruby sales_tax.rb < samples/basket3.txt
 
 # Run the three sample baskets from the brief
-for f in samples/*.txt; do ruby sales_tax.rb < "$f"; echo; done
+for f in samples/*.txt; do bundle exec ruby sales_tax.rb < "$f"; echo; done
 
 # Type a basket, then press Ctrl-D
-ruby sales_tax.rb
+bundle exec ruby sales_tax.rb
 
 # Run the tests
-bundle install
 bundle exec rake test        # all tests
 bundle exec rake acceptance  # whole program: basket in, receipt out
 bundle exec rake unit        # one function at a time
