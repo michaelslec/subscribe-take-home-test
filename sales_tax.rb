@@ -62,18 +62,23 @@ def tax_percent(purchase)
   rate
 end
 
+# Cents Integer -> Cents
+# The tax on one unit at the given percent, rounded up to TAX_INCREMENT_CENTS.
+def unit_tax(shelf_price, percent)
+  (shelf_price * percent).ceildiv(100 * TAX_INCREMENT_CENTS) * TAX_INCREMENT_CENTS
+end
+
 # Purchase -> Charge
 # Compute the tax and the tax-included total for a purchase.
 def charge(purchase)
-  unit_tax = (purchase.shelf_price * tax_percent(purchase))
-             .ceildiv(100 * TAX_INCREMENT_CENTS) * TAX_INCREMENT_CENTS
+  tax_per_unit = unit_tax(purchase.shelf_price, tax_percent(purchase))
 
   Charge.new(
     quantity: purchase.quantity,
     import_status: purchase.import_status,
     description: purchase.description,
-    tax: purchase.quantity * unit_tax,
-    total: purchase.quantity * (purchase.shelf_price + unit_tax)
+    tax: purchase.quantity * tax_per_unit,
+    total: purchase.quantity * (purchase.shelf_price + tax_per_unit)
   )
 end
 
