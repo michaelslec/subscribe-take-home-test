@@ -78,3 +78,15 @@ class BuyOneImportedTaxableItemTest < Minitest::Test
     RECEIPT
   end
 end
+
+class BuySeveralUnitsOfOneItemTest < Minitest::Test
+  include Checkout
+
+  def test_tax_rounds_per_unit
+    assert_checkout "3 imported boxes of chocolates at 11.25\n", <<~RECEIPT
+      3 imported boxes of chocolates: 35.55
+      Sales Taxes: 1.80
+      Total: 35.55
+    RECEIPT
+  end
+end
