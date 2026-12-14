@@ -3,7 +3,8 @@
 require 'minitest/autorun'
 require_relative 'sales_tax'
 
-class SalesTaxTest < Minitest::Test
+# Unit tests: one class per function under test.
+class ChargeTest < Minitest::Test
   def test_basic_tax_on_domestic_taxable_purchase
     purchase = Purchase.new(
       quantity: 1,
