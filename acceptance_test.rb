@@ -133,7 +133,7 @@ class SampleBasketTest < Minitest::Test
   end
 end
 
-class InvalidBasketTest < Minitest::Test
+class BasketInputTest < Minitest::Test
   include Checkout
 
   def test_reports_every_bad_line_and_prints_no_receipt
