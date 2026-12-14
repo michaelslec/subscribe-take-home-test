@@ -167,4 +167,11 @@ class BasketInputTest < Minitest::Test
       Line 4: 0 music CD at 14.99
     ERROR
   end
+
+  def test_empty_basket
+    assert_checkout '', <<~RECEIPT
+      Sales Taxes: 0.00
+      Total: 0.00
+    RECEIPT
+  end
 end
