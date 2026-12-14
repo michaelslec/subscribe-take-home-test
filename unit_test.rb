@@ -46,6 +46,14 @@ class ChargeTest < Minitest::Test
     assert_equal Charge.new(quantity: 1, description: 'book', tax: 0, total: 12_49), charge(book)
   end
 
+  def test_import_duty_on_exempt_purchase
+    chocolates = Purchase.new(
+      quantity: 1, import_status: :imported, description: 'box of chocolates', shelf_price: 10_00
+    )
+
+    assert_equal 50, charge(chocolates).tax
+  end
+
   private
 
   # One domestic, taxable music CD at the given shelf price.

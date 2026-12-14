@@ -57,6 +57,7 @@ end
 # Compute the tax and the tax-included total for a purchase.
 def charge(purchase)
   rate = EXEMPT_PRODUCTS.include?(purchase.description) ? 0 : BASIC_TAX_PERCENT
+  rate += IMPORT_DUTY_PERCENT if purchase.import_status == :imported
   unit_tax = (purchase.shelf_price * rate)
              .ceildiv(100 * TAX_INCREMENT_CENTS) * TAX_INCREMENT_CENTS
 
