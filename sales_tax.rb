@@ -62,3 +62,15 @@ def charge(purchase)
     total: purchase.quantity * (purchase.shelf_price + unit_tax)
   )
 end
+
+# Array of Charge -> String
+# Print each charge, then the sales taxes and total for all charges.
+def receipt(charges)
+  money = ->(cents) { format('%d.%02d', *cents.divmod(100)) }
+
+  lines = charges.map { |c| "#{c.quantity} #{c.description}: #{money.call(c.total)}" }
+  lines << "Sales Taxes: #{money.call(charges.sum(&:tax))}"
+  lines << "Total: #{money.call(charges.sum(&:total))}"
+
+  lines.map { |line| "#{line}\n" }.join
+end

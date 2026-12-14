@@ -32,3 +32,15 @@ class ChargeTest < Minitest::Test
                  charge(purchase)
   end
 end
+
+class ReceiptTest < Minitest::Test
+  def test_one_charge
+    charges = [Charge.new(quantity: 1, description: 'music CD', tax: 1_00, total: 11_00)]
+
+    assert_equal <<~RECEIPT, receipt(charges)
+      1 music CD: 11.00
+      Sales Taxes: 1.00
+      Total: 11.00
+    RECEIPT
+  end
+end
