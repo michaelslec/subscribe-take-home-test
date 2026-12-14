@@ -25,7 +25,7 @@ Each item needs a decision before its test. Record the decision as an assumption
 - [ ] The import marker ignores capitalization: `1 Imported book at 10.00` is imported
 - [ ] The import marker can appear anywhere: `1 box of imported chocolates at 11.25` is imported
 - [ ] Extra spaces and tabs between words
-- [ ] Blank lines and a missing final newline
+- [x] Blank lines and a missing final newline
 - [ ] Prices without two decimal places: `12`, `12.5`, `.50`
 - [ ] Invalid lines: no `at`, no quantity, negative or non-numeric values
 - [ ] Empty basket prints `Sales Taxes: 0.00` and `Total: 0.00`

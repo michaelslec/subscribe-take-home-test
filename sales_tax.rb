@@ -105,7 +105,7 @@ if __FILE__ == $PROGRAM_NAME
   lines = $stdin.each_line(chomp: true).to_a
   purchases = lines.map { |line| parse_line(line) }
 
-  bad = lines.each_with_index.select { |_line, index| purchases[index].nil? }
+  bad = lines.each_with_index.select { |line, index| !line.strip.empty? && purchases[index].nil? }
   unless bad.empty?
     warn "Error: #{bad.size} invalid #{bad.size == 1 ? 'line' : 'lines'}"
     warn 'Each line must be "<quantity> <product> at <price>", ' \
@@ -114,5 +114,5 @@ if __FILE__ == $PROGRAM_NAME
     exit 1
   end
 
-  print receipt(purchases.map { |purchase| charge(purchase) })
+  print receipt(purchases.compact.map { |purchase| charge(purchase) })
 end
