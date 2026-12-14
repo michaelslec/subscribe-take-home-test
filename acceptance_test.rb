@@ -17,6 +17,18 @@ module Checkout
     assert status.success?, error
     assert_equal expected_receipt, receipt
   end
+
+  # Assert that the program rejects the basket: it prints the expected
+  # error on stderr, prints no receipt, and exits with status 1.
+  def assert_rejected(basket, expected_error)
+    receipt, error, status = Open3.capture3(
+      RbConfig.ruby, 'sales_tax.rb', stdin_data: basket, chdir: __dir__
+    )
+
+    assert_equal expected_error, error
+    assert_equal '', receipt
+    assert_equal 1, status.exitstatus
+  end
 end
 
 class DomesticPurchaseTest < Minitest::Test
@@ -118,5 +130,21 @@ class SampleBasketTest < Minitest::Test
       Sales Taxes: 7.90
       Total: 98.38
     RECEIPT
+  end
+end
+
+class InvalidBasketTest < Minitest::Test
+  include Checkout
+
+  def test_reports_every_bad_line_and_prints_no_receipt
+    assert_rejected <<~BASKET, <<~ERROR
+      1 book at 12.49
+      0 music CD at 14.99
+      1 chocolate bar at 0.85
+      1 imported bottle of perfume
+    BASKET
+      Line 2: expected "<quantity> <product> at <price>"
+      Line 4: expected "<quantity> <product> at <price>"
+    ERROR
   end
 end
