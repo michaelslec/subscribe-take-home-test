@@ -99,6 +99,11 @@ The program calculates tax once per purchase line and buffers the basket to prev
 
 If the program grew, I would move it into a `lib/` directory under a module.
 
+### Design choices
+
+- **Plain text input.** I used the format from the brief so the sample baskets work unchanged. Standard input lets you type a basket or redirect a text file.
+- **Exempt products in code.** I kept the five exempt product names in `EXEMPT_PRODUCTS` to avoid a separate configuration file. Adding an exemption requires a code change. I would move the list to a file if it needed to change between releases.
+
 ## Tests
 
 - [acceptance_test.rb](acceptance_test.rb) runs the real program: basket in, receipt or error out. It includes the three sample baskets.
