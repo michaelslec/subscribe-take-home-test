@@ -4,6 +4,21 @@ require 'minitest/autorun'
 require_relative 'sales_tax'
 
 # Unit tests: one class per function under test.
+class ParseLineTest < Minitest::Test
+  def test_domestic_purchase
+    assert_equal Purchase.new(
+      quantity: 1,
+      import_status: :domestic,
+      description: 'music CD',
+      shelf_price: 10_00
+    ), parse_line('1 music CD at 10.00')
+  end
+
+  def test_price_with_nonzero_cents
+    assert_equal 12_49, parse_line('2 book at 12.49').shelf_price
+  end
+end
+
 class ChargeTest < Minitest::Test
   def test_basic_tax_on_domestic_taxable_purchase
     purchase = Purchase.new(

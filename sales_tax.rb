@@ -39,6 +39,18 @@ Charge = Data.define(:quantity, :description, :tax, :total)
 
 # Functions
 
+# String -> Purchase
+# Read one input line such as "1 music CD at 10.00".
+def parse_line(line)
+  quantity, description, dollars, cents = line.match(/\A(\d+) (.+) at (\d+)\.(\d\d)\z/).captures
+  Purchase.new(
+    quantity: Integer(quantity, 10),
+    import_status: :domestic,
+    description: description,
+    shelf_price: Integer(dollars + cents, 10)
+  )
+end
+
 # Purchase -> Charge
 # Compute the tax and the tax-included total for a purchase.
 def charge(purchase)
