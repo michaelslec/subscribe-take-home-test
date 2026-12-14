@@ -30,3 +30,15 @@ class BuyOneDomesticTaxableItemTest < Minitest::Test
     RECEIPT
   end
 end
+
+class BuyOneItemWithTaxRoundedUpTest < Minitest::Test
+  include Checkout
+
+  def test_tax_rounds_up_to_five_cents
+    assert_checkout "1 music CD at 14.99\n", <<~RECEIPT
+      1 music CD: 16.49
+      Sales Taxes: 1.50
+      Total: 16.49
+    RECEIPT
+  end
+end
