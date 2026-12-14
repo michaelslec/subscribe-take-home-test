@@ -149,4 +149,14 @@ class BasketInputTest < Minitest::Test
       Line 4: 1 imported bottle of perfume
     ERROR
   end
+
+  def test_skips_blank_lines
+    assert_checkout "\n2 book at 12.49\n   \n1 music CD at 14.99\n\t\n1 chocolate bar at 0.85", <<~RECEIPT
+      2 book: 24.98
+      1 music CD: 16.49
+      1 chocolate bar: 0.85
+      Sales Taxes: 1.50
+      Total: 42.32
+    RECEIPT
+  end
 end
