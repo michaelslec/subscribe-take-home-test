@@ -42,11 +42,12 @@ Charge = Data.define(:quantity, :description, :tax, :total)
 # String -> Purchase
 # Read one input line such as "1 music CD at 10.00".
 def parse_line(line)
-  quantity, description, dollars, cents = line.match(/\A(\d+) (.+) at (\d+)\.(\d\d)\z/).captures
+  quantity, imported, description, dollars, cents =
+    line.match(/\A(\d+) (imported )?(.+) at (\d+)\.(\d\d)\z/).captures
 
   Purchase.new(
     quantity: Integer(quantity, 10),
-    import_status: :domestic,
+    import_status: imported ? :imported : :domestic,
     description: description,
     shelf_price: Integer(dollars + cents, 10)
   )

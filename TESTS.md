@@ -37,7 +37,7 @@ Each item needs a decision before its test. Record the decision as an assumption
 
 - [x] `1 music CD at 10.00` gives quantity 1, `:domestic`, `music CD`, 1000¢
 - [x] `12.49` gives 1249¢
-- [ ] `imported box of chocolates` gives `:imported`, and the description loses the word `imported`
+- [x] `imported box of chocolates` gives `:imported`, and the description loses the word `imported`
 
 ### `charge`
 

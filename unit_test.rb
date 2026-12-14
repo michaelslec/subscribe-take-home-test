@@ -17,6 +17,15 @@ class ParseLineTest < Minitest::Test
   def test_price_with_nonzero_cents
     assert_equal 12_49, parse_line('2 book at 12.49').shelf_price
   end
+
+  def test_imported_purchase
+    assert_equal Purchase.new(
+      quantity: 1,
+      import_status: :imported,
+      description: 'box of chocolates',
+      shelf_price: 10_00
+    ), parse_line('1 imported box of chocolates at 10.00')
+  end
 end
 
 class ChargeTest < Minitest::Test
