@@ -102,6 +102,13 @@ def receipt(charges)
 end
 
 if __FILE__ == $PROGRAM_NAME
-  charges = $stdin.each_line(chomp: true).map { |line| charge(parse_line(line)) }
-  print receipt(charges)
+  purchases = $stdin.each_line(chomp: true).map { |line| parse_line(line) }
+
+  bad_line_numbers = purchases.each_with_index.filter_map { |purchase, index| index + 1 if purchase.nil? }
+  unless bad_line_numbers.empty?
+    bad_line_numbers.each { |number| warn %(Line #{number}: expected "<quantity> <product> at <price>") }
+    exit 1
+  end
+
+  print receipt(purchases.map { |purchase| charge(purchase) })
 end
