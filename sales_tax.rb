@@ -74,3 +74,8 @@ def receipt(charges)
 
   lines.map { |line| "#{line}\n" }.join
 end
+
+if __FILE__ == $PROGRAM_NAME
+  charges = $stdin.each_line(chomp: true).map { |line| charge(parse_line(line)) }
+  print receipt(charges)
+end
