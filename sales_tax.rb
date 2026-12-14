@@ -102,11 +102,15 @@ def receipt(charges)
 end
 
 if __FILE__ == $PROGRAM_NAME
-  purchases = $stdin.each_line(chomp: true).map { |line| parse_line(line) }
+  lines = $stdin.each_line(chomp: true).to_a
+  purchases = lines.map { |line| parse_line(line) }
 
-  bad_line_numbers = purchases.each_with_index.filter_map { |purchase, index| index + 1 if purchase.nil? }
-  unless bad_line_numbers.empty?
-    bad_line_numbers.each { |number| warn %(Line #{number}: expected "<quantity> <product> at <price>") }
+  bad = lines.each_with_index.select { |_line, index| purchases[index].nil? }
+  unless bad.empty?
+    warn "Error: #{bad.size} invalid #{bad.size == 1 ? 'line' : 'lines'}"
+    warn 'Each line must be "<quantity> <product> at <price>", ' \
+         'with a quantity of 1 or more and a price like 12.49.'
+    bad.each { |line, index| warn "Line #{index + 1}: #{line}" }
     exit 1
   end
 
