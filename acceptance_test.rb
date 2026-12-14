@@ -203,6 +203,15 @@ class BasketInputTest < Minitest::Test
     RECEIPT
   end
 
+  def test_prices_with_leading_zeros_are_decimal
+    assert_checkout "1 book at 010.00\n1 chocolate bar at 1.08\n", <<~RECEIPT
+      1 book: 10.00
+      1 chocolate bar: 1.08
+      Sales Taxes: 0.00
+      Total: 11.08
+    RECEIPT
+  end
+
   def test_large_amounts_keep_exact_cents
     assert_checkout "1000000 imported bottle of perfume at 100000000000000000.01\n", <<~RECEIPT
       1000000 imported bottle of perfume: 115000000000000000060000.00

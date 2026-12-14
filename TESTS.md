@@ -26,6 +26,7 @@ Each item needs a decision before its test. Record the decision as an assumption
 - [x] Extra spaces and tabs between words
 - [x] Blank lines and a missing final newline
 - [x] Prices without two decimal places: `12`, `12.5`, `.50`
+- [x] Leading zeros in prices are decimal: `010.00` and `1.08` total `11.08` for exempt items
 - [x] Invalid lines: no `at`, no quantity, negative or non-numeric values
 - [x] Empty basket prints `Sales Taxes: 0.00` and `Total: 0.00`
 - [x] Large quantities and prices keep exact cents
