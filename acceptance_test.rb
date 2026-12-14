@@ -174,4 +174,13 @@ class BasketInputTest < Minitest::Test
       Total: 0.00
     RECEIPT
   end
+
+  def test_collapses_extra_spaces_and_tabs
+    assert_checkout "  1   music\tCD  at   14.99  \n1 imported  box of\tchocolates at 10.00\n", <<~RECEIPT
+      1 music CD: 16.49
+      1 imported box of chocolates: 10.50
+      Sales Taxes: 2.00
+      Total: 26.99
+    RECEIPT
+  end
 end
