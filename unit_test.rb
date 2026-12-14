@@ -28,6 +28,36 @@ class ParseLineTest < Minitest::Test
   end
 end
 
+class TaxPercentTest < Minitest::Test
+  def test_domestic_exempt_purchase
+    book = Purchase.new(quantity: 1, import_status: :domestic, description: 'book', shelf_price: 12_49)
+
+    assert_equal 0, tax_percent(book)
+  end
+
+  def test_domestic_taxable_purchase
+    music_cd = Purchase.new(quantity: 1, import_status: :domestic, description: 'music CD', shelf_price: 14_99)
+
+    assert_equal 10, tax_percent(music_cd)
+  end
+
+  def test_imported_exempt_purchase
+    chocolates = Purchase.new(
+      quantity: 1, import_status: :imported, description: 'box of chocolates', shelf_price: 10_00
+    )
+
+    assert_equal 5, tax_percent(chocolates)
+  end
+
+  def test_imported_taxable_purchase
+    perfume = Purchase.new(
+      quantity: 1, import_status: :imported, description: 'bottle of perfume', shelf_price: 47_50
+    )
+
+    assert_equal 15, tax_percent(perfume)
+  end
+end
+
 class ChargeTest < Minitest::Test
   def test_basic_tax_on_domestic_taxable_purchase
     assert_equal Charge.new(
@@ -39,22 +69,6 @@ class ChargeTest < Minitest::Test
     assert_equal 5, charge(one_music_cd_at(49)).tax
     assert_equal 5, charge(one_music_cd_at(50)).tax
     assert_equal 10, charge(one_music_cd_at(51)).tax
-  end
-
-  def test_exempt_purchase_has_no_tax
-    book = Purchase.new(quantity: 1, import_status: :domestic, description: 'book', shelf_price: 12_49)
-
-    assert_equal Charge.new(
-      quantity: 1, import_status: :domestic, description: 'book', tax: 0, total: 12_49
-    ), charge(book)
-  end
-
-  def test_import_duty_on_exempt_purchase
-    chocolates = Purchase.new(
-      quantity: 1, import_status: :imported, description: 'box of chocolates', shelf_price: 10_00
-    )
-
-    assert_equal 50, charge(chocolates).tax
   end
 
   private
