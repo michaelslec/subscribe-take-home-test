@@ -17,6 +17,20 @@ Add a line when you think of a case. Tick it when its test passes. Delete it whe
 - [ ] Sample basket 2
 - [ ] Sample basket 3
 
+### Input and formatting (after the sample baskets)
+
+Each item needs a decision before its test. Record the decision as an assumption in the README.
+
+- [ ] Product names ignore capitalization: `1 Book at 12.49` is exempt, and the receipt keeps `Book`
+- [ ] The import marker ignores capitalization: `1 Imported book at 10.00` is imported
+- [ ] The import marker can appear anywhere: `1 box of imported chocolates at 11.25` is imported
+- [ ] Extra spaces and tabs between words
+- [ ] Blank lines and a missing final newline
+- [ ] Prices without two decimal places: `12`, `12.5`, `.50`
+- [ ] Invalid lines: no `at`, no quantity, negative or non-numeric values
+- [ ] Empty basket prints `Sales Taxes: 0.00` and `Total: 0.00`
+- [ ] Large quantities and prices keep exact cents
+
 ## Unit
 
 ### `parse_line`
@@ -44,3 +58,4 @@ Add a line when you think of a case. Tick it when its test passes. Delete it whe
 ## Open questions
 
 - Does `book cover` count as a book? (This list assumes it doesn't.)
+- Should an invalid line stop the whole receipt, or only skip that line? What does the error message say?
