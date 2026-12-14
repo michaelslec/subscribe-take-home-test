@@ -42,3 +42,15 @@ class BuyOneItemWithTaxRoundedUpTest < Minitest::Test
     RECEIPT
   end
 end
+
+class BuyOneDomesticExemptItemTest < Minitest::Test
+  include Checkout
+
+  def test_book_has_no_sales_tax
+    assert_checkout "1 book at 12.49\n", <<~RECEIPT
+      1 book: 12.49
+      Sales Taxes: 0.00
+      Total: 12.49
+    RECEIPT
+  end
+end
