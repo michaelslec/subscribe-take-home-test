@@ -1,0 +1,32 @@
+# frozen_string_literal: true
+
+require 'minitest/autorun'
+require 'open3'
+
+# Acceptance tests: one class per scenario.
+# Each test runs the real program: basket text in, receipt out.
+
+# Run sales_tax.rb with a basket on standard input.
+module Checkout
+  # Assert that the program succeeds and prints the expected receipt.
+  def assert_checkout(basket, expected_receipt)
+    receipt, error, status = Open3.capture3(
+      RbConfig.ruby, 'sales_tax.rb', stdin_data: basket, chdir: __dir__
+    )
+
+    assert status.success?, error
+    assert_equal expected_receipt, receipt
+  end
+end
+
+class BuyOneDomesticTaxableItemTest < Minitest::Test
+  include Checkout
+
+  def test_receipt_includes_basic_tax
+    assert_checkout "1 music CD at 10.00\n", <<~RECEIPT
+      1 music CD: 11.00
+      Sales Taxes: 1.00
+      Total: 11.00
+    RECEIPT
+  end
+end
