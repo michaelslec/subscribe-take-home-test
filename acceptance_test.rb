@@ -192,4 +192,14 @@ class BasketInputTest < Minitest::Test
       Total: 22.99
     RECEIPT
   end
+
+  def test_accepts_short_prices
+    assert_checkout "1 music CD at 15\n1 book at 12.5\n1 chocolate bar at .50\n", <<~RECEIPT
+      1 music CD: 16.50
+      1 book: 12.50
+      1 chocolate bar: 0.50
+      Sales Taxes: 1.50
+      Total: 29.50
+    RECEIPT
+  end
 end
