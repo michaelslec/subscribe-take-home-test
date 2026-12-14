@@ -53,8 +53,8 @@ Basic sales tax is 10%. Import duty is 5% on every imported item. Tax rounds up 
 
 - **Only the products in the sample input are exempt:** `book`, `chocolate bar`, `box of chocolates`, `boxes of chocolates` and `packet of headache pills`. The brief names categories (books, food, medical products) but no catalog, so every other product pays basic sales tax. To exempt another product, add it to `EXEMPT_PRODUCTS`. I chose an exact list over keyword matching: a keyword such as "chocolate" would also exempt a chocolate-scented candle.
 - **An exempt name must match the whole description,** ignoring capitalization. `Book` is exempt; `book cover` is not.
-- **Tax is rounded once per unit.** Add the rates, apply the total rate to the price of one unit, round up, then multiply by the quantity.
-  - Rates combine before rounding: an imported, taxable pen at 0.30 pays 15% × 0.30 = 0.045, rounded to 0.05. Rounding basic tax and import duty separately would give 0.05 + 0.05 = 0.10.
+- **Tax is rounded once per unit.** Calculate the tax rate for the item, apply it to the price of one unit, round up, then multiply by the quantity.
+  - The tax rate includes import duty before rounding: an imported, taxable pen at 0.30 pays 15% × 0.30 = 0.045, rounded to 0.05. Rounding basic tax and import duty separately would give 0.05 + 0.05 = 0.10.
   - Units do not combine before rounding: `3 imported boxes of chocolates at 11.25` pays 3 × 0.60 = 1.80 (5% × 11.25 = 0.5625, rounded to 0.60). Rounding the line total instead would give 5% × 33.75 = 1.6875, rounded to 1.70.
 - **Money is integer cents,** never floats, so large amounts keep every cent.
 
