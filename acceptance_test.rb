@@ -143,8 +143,10 @@ class InvalidBasketTest < Minitest::Test
       1 chocolate bar at 0.85
       1 imported bottle of perfume
     BASKET
-      Line 2: expected "<quantity> <product> at <price>"
-      Line 4: expected "<quantity> <product> at <price>"
+      Error: 2 invalid lines
+      Each line must be "<quantity> <product> at <price>", with a quantity of 1 or more and a price like 12.49.
+      Line 2: 0 music CD at 14.99
+      Line 4: 1 imported bottle of perfume
     ERROR
   end
 end
