@@ -55,7 +55,8 @@ end
 # Purchase -> Charge
 # Compute the tax and the tax-included total for a purchase.
 def charge(purchase)
-  unit_tax = purchase.shelf_price * BASIC_TAX_PERCENT / 100
+  unit_tax = (purchase.shelf_price * BASIC_TAX_PERCENT)
+             .ceildiv(100 * TAX_INCREMENT_CENTS) * TAX_INCREMENT_CENTS
 
   Charge.new(
     quantity: purchase.quantity,

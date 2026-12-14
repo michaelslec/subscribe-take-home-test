@@ -31,6 +31,19 @@ class ChargeTest < Minitest::Test
     assert_equal Charge.new(quantity: 1, description: 'music CD', tax: 1_00, total: 11_00),
                  charge(purchase)
   end
+
+  def test_basic_tax_rounds_up_at_five_cent_boundaries
+    assert_equal 5, charge(purchase(shelf_price: 49)).tax
+    assert_equal 5, charge(purchase(shelf_price: 50)).tax
+    assert_equal 10, charge(purchase(shelf_price: 51)).tax
+  end
+
+  private
+
+  # A domestic, taxable, single-unit purchase at the given price.
+  def purchase(shelf_price:)
+    Purchase.new(quantity: 1, import_status: :domestic, description: 'music CD', shelf_price:)
+  end
 end
 
 class ReceiptTest < Minitest::Test

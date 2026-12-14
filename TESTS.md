@@ -8,7 +8,7 @@ Add a line when you think of a case. Tick it when its test passes. Delete it whe
 ## Acceptance
 
 - [x] One domestic taxable item at 10%, no rounding: `1 music CD at 10.00` gives `11.00`, tax `1.00`
-- [ ] Tax rounds up to 5¢: `1 music CD at 14.99` gives `16.49`, tax `1.50`
+- [x] Tax rounds up to 5¢: `1 music CD at 14.99` gives `16.49`, tax `1.50`
 - [ ] Exempt item at 0%: `1 book at 12.49` gives `12.49`, tax `0.00`
 - [ ] Imported exempt item at 5%: `1 imported box of chocolates at 10.00` gives `10.50`, tax `0.50`
 - [ ] Imported taxable item at 15%: `1 imported bottle of perfume at 47.50` gives `54.65`, tax `7.15`
@@ -29,7 +29,7 @@ Add a line when you think of a case. Tick it when its test passes. Delete it whe
 
 - [x] 10% on 1000¢ gives tax 100¢
 - [ ] 0% at 1249¢: tax stays 0¢, not rounded up to 5¢
-- [ ] 10% at the 5¢ boundaries: 49¢, 50¢ and 51¢ give tax 5¢, 5¢ and 10¢
+- [x] 10% at the 5¢ boundaries: 49¢, 50¢ and 51¢ give tax 5¢, 5¢ and 10¢
 - [ ] 5% rounding: 1125¢ gives tax 60¢ (56.25¢ rounded up)
 - [ ] 15% rounding: 4750¢ gives tax 715¢ (712.5¢ rounded up)
 - [ ] Rates are added before rounding: imported pen at 30¢ gives tax 5¢, not 10¢
