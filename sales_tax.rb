@@ -55,7 +55,8 @@ end
 # Purchase -> Charge
 # Compute the tax and the tax-included total for a purchase.
 def charge(purchase)
-  unit_tax = (purchase.shelf_price * BASIC_TAX_PERCENT)
+  rate = EXEMPT_PRODUCTS.include?(purchase.description) ? 0 : BASIC_TAX_PERCENT
+  unit_tax = (purchase.shelf_price * rate)
              .ceildiv(100 * TAX_INCREMENT_CENTS) * TAX_INCREMENT_CENTS
 
   Charge.new(
