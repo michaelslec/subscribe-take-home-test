@@ -95,6 +95,8 @@ Line 4: 1 imported bottle of perfume
 | `receipt` | Array of Charge -> String | The printed receipt. |
 | `invalid_lines_message` | Hash of Integer to String -> String | The error report. |
 
+The program calculates tax once per purchase line and buffers the basket to prevent partial receipts. Time and memory grow linearly with basket size.
+
 If the program grew, I would move it into a `lib/` directory under a module.
 
 ## Tests
