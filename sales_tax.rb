@@ -43,8 +43,9 @@ Charge = Data.define(:quantity, :import_status, :description, :tax, :total)
 # String -> Purchase or nil
 # Read one input line such as "1 music CD at 10.00".
 # Return nil when the line does not fit that format.
+# Extra spaces and tabs between words count as one space.
 def parse_line(line)
-  match = line.match(/\A([1-9]\d*) (imported )?(.+) at (\d+)\.(\d\d)\z/)
+  match = line.split.join(' ').match(/\A([1-9]\d*) (imported )?(.+) at (\d+)\.(\d\d)\z/)
   return nil unless match
 
   quantity, imported, description, dollars, cents = match.captures

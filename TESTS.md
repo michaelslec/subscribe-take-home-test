@@ -24,7 +24,7 @@ Each item needs a decision before its test. Record the decision as an assumption
 - [ ] Product names ignore capitalization: `1 Book at 12.49` is exempt, and the receipt keeps `Book`
 - [ ] The import marker ignores capitalization: `1 Imported book at 10.00` is imported
 - [ ] The import marker can appear anywhere: `1 box of imported chocolates at 11.25` is imported
-- [ ] Extra spaces and tabs between words
+- [x] Extra spaces and tabs between words
 - [x] Blank lines and a missing final newline
 - [ ] Prices without two decimal places: `12`, `12.5`, `.50`
 - [x] Invalid lines: no `at`, no quantity, negative or non-numeric values

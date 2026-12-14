@@ -27,6 +27,15 @@ class ParseLineTest < Minitest::Test
     ), parse_line('1 imported box of chocolates at 10.00')
   end
 
+  def test_collapses_extra_spaces_and_tabs
+    assert_equal Purchase.new(
+      quantity: 1,
+      import_status: :imported,
+      description: 'box of chocolates',
+      shelf_price: 10_00
+    ), parse_line(" 1  imported\tbox of  chocolates at   10.00 ")
+  end
+
   def test_rejects_malformed_lines
     [
       '0 music CD at 14.99',   # quantity 0
