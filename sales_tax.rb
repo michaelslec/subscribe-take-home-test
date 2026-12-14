@@ -45,11 +45,11 @@ Charge = Data.define(:quantity, :import_status, :description, :tax, :total)
 # Return nil when the line does not fit that format.
 # Extra spaces and tabs between words count as one space.
 def parse_line(line)
-  match = line.split.join(' ').match(/\A([1-9]\d*) (imported )?(.+) at (\d+)\.(\d\d)\z/)
+  match = line.split.join(' ').match(/\A([1-9]\d*) ((?i:imported) )?(.+) at (\d+)\.(\d\d)\z/)
   return nil unless match
 
   quantity, imported, description, dollars, cents = match.captures
-  return nil if description == 'imported'
+  return nil if description.casecmp?('imported')
 
   Purchase.new(
     quantity: Integer(quantity, 10),

@@ -27,6 +27,15 @@ class ParseLineTest < Minitest::Test
     ), parse_line('1 imported box of chocolates at 10.00')
   end
 
+  def test_import_marker_ignores_capitalization
+    assert_equal Purchase.new(
+      quantity: 1,
+      import_status: :imported,
+      description: 'Box of Chocolates',
+      shelf_price: 10_00
+    ), parse_line('1 IMPORTED Box of Chocolates at 10.00')
+  end
+
   def test_collapses_extra_spaces_and_tabs
     assert_equal Purchase.new(
       quantity: 1,
@@ -46,7 +55,8 @@ class ParseLineTest < Minitest::Test
       '1 music CD at 12.499',  # sub-cent price
       '1 music CD 14.99',      # no "at"
       '1 at 14.99',            # missing product name
-      '1 imported at 14.99'    # only the import marker
+      '1 imported at 14.99',   # only the import marker
+      '1 IMPORTED at 14.99'    # only the import marker, capitalized
     ].each { |line| assert_nil parse_line(line), line }
   end
 end
