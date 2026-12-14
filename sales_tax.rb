@@ -1,10 +1,12 @@
 # frozen_string_literal: true
 
+require 'bigdecimal'
+
 # Constants
 
 BASIC_TAX_PERCENT = 10
 IMPORT_DUTY_PERCENT = 5
-TAX_INCREMENT_CENTS = 5 # Round tax up to a multiple of this amount.
+TAX_INCREMENT = BigDecimal('0.05')
 EXEMPT_PRODUCTS = [
   'book',
   'chocolate bar',
@@ -17,7 +19,7 @@ EXEMPT_PRODUCTS = [
 
 # A Quantity is an Integer >= 1.
 
-# Cents is an Integer >= 0.
+# An Amount is a nonnegative BigDecimal with at most two decimal places.
 
 # An ImportStatus is one of:
 # - :domestic
@@ -27,15 +29,15 @@ EXEMPT_PRODUCTS = [
 # - quantity:      Quantity
 # - import_status: ImportStatus
 # - description:   String
-# - shelf_price:   Cents, the price of one unit
+# - shelf_price:   Amount, the price of one unit
 Purchase = Data.define(:quantity, :import_status, :description, :shelf_price)
 
 # A Charge is an item after tax.
 # - quantity:      Quantity
 # - import_status: ImportStatus
 # - description:   String
-# - tax:           Cents, the tax for all units
-# - total:         Cents, the price of all units, tax included
+# - tax:           Amount, the tax for all units
+# - total:         Amount, the price of all units, tax included
 Charge = Data.define(:quantity, :import_status, :description, :tax, :total)
 
 # Functions
@@ -45,21 +47,17 @@ Charge = Data.define(:quantity, :import_status, :description, :tax, :total)
 # Return nil when the line does not fit that format.
 # Extra spaces and tabs between words count as one space.
 def parse_line(line)
-  match = line.split.join(' ').match(/\A([1-9]\d*) ((?i:imported) )?(.+) at (\d*)(?:\.(\d{1,2}))?\z/)
+  match = line.split.join(' ').match(/\A([1-9]\d*) ((?i:imported) )?(.+) at (\d+|\d*\.\d{1,2})\z/)
   return nil unless match
 
-  quantity, imported, description, dollars, cents = match.captures
+  quantity, imported, description, price = match.captures
   return nil if description.casecmp?('imported')
-
-  # "12" has no cents, "12.5" has 50 cents, and ".50" has no dollars.
-  dollars = dollars.empty? ? 0 : Integer(dollars, 10)
-  cents = Integer(cents.to_s.ljust(2, '0'), 10)
 
   Purchase.new(
     quantity: Integer(quantity, 10),
     import_status: imported ? :imported : :domestic,
     description: description,
-    shelf_price: (dollars * 100) + cents
+    shelf_price: BigDecimal(price)
   )
 end
 
@@ -71,10 +69,11 @@ def tax_percent(purchase)
   rate
 end
 
-# Cents Integer -> Cents
-# The tax on one unit at the given percent, rounded up to TAX_INCREMENT_CENTS.
+# Amount, Integer -> Amount
+# Round up to a multiple of TAX_INCREMENT. Exact multiples stay unchanged.
 def unit_tax(shelf_price, percent)
-  (shelf_price * percent).ceildiv(100 * TAX_INCREMENT_CENTS) * TAX_INCREMENT_CENTS
+  tax = shelf_price * percent / 100
+  (tax / TAX_INCREMENT).ceil * TAX_INCREMENT
 end
 
 # Purchase -> Charge
@@ -92,17 +91,22 @@ def charge(purchase)
   )
 end
 
+# Amount -> String
+# Format the parts separately because %f converts to Float and can lose cents.
+def format_money(amount)
+  dollars, fraction = amount.divmod(1)
+  format('%d.%02d', dollars, fraction * 100)
+end
+
 # Array of Charge -> String
 # Format each charge, then the sales taxes and total for the basket.
 def receipt(charges)
-  money = ->(cents) { format('%d.%02d', *cents.divmod(100)) }
-
   lines = charges.map do |c|
     name = c.import_status == :imported ? "imported #{c.description}" : c.description
-    "#{c.quantity} #{name}: #{money.call(c.total)}"
+    "#{c.quantity} #{name}: #{format_money(c.total)}"
   end
-  lines << "Sales Taxes: #{money.call(charges.sum(&:tax))}"
-  lines << "Total: #{money.call(charges.sum(&:total))}"
+  lines << "Sales Taxes: #{format_money(charges.sum(&:tax))}"
+  lines << "Total: #{format_money(charges.sum(&:total))}"
 
   lines.map { |line| "#{line}\n" }.join
 end

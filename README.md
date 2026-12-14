@@ -4,7 +4,7 @@ Reads a shopping basket on standard input and prints a receipt with sales tax an
 
 ## Quick start
 
-Requires Ruby 3.3 or later (developed on 4.0.10). The program uses only the standard library.
+Requires Ruby 3.3 or later (developed on 4.0.10). Ruby ships with `bigdecimal`. Since Ruby 3.4 it is a bundled gem, so the Gemfile lists it for Bundler.
 
 ```sh
 # Run one basket file
@@ -56,12 +56,12 @@ Basic sales tax is 10%. Import duty is 5% on every imported item. Tax rounds up 
 - **Tax is rounded once per unit.** Calculate the tax rate for the item, apply it to the price of one unit, round up, then multiply by the quantity.
   - The tax rate includes import duty before rounding: an imported, taxable pen at 0.30 pays 15% × 0.30 = 0.045, rounded to 0.05. Rounding basic tax and import duty separately would give 0.05 + 0.05 = 0.10.
   - Units do not combine before rounding: `3 imported boxes of chocolates at 11.25` pays 3 × 0.60 = 1.80 (5% × 11.25 = 0.5625, rounded to 0.60). Rounding the line total instead would give 5% × 33.75 = 1.6875, rounded to 1.70.
-- **Money is integer cents,** never floats, so large amounts keep every cent.
+- **Money uses `BigDecimal`.** The parser reads prices directly from decimal strings. The receipt formats whole dollars and cents separately to keep every cent on large amounts.
 
 ### Input
 
 - **Line format:** `<quantity> <product> at <price>`. The quantity is a whole number of 1 or more.
-- **Prices have at most 2 decimal places.** `12` means 12.00, `12.5` means 12.50, and `.50` means 0.50.
+- **Prices are nonnegative decimals with at most two decimal places.** `12` means 12.00, `12.5` means 12.50, and `.50` means 0.50. The parser rejects scientific notation such as `1e2`.
 - **`imported` marks an import only right after the quantity,** as in every sample. It ignores capitalization. Anywhere else, it is part of the product name.
 - **`at` must be lowercase.**
 - **Blank lines are skipped,** and extra spaces or tabs count as one space. A missing final newline is fine. An empty basket prints `Sales Taxes: 0.00` and `Total: 0.00`.
@@ -83,14 +83,15 @@ Line 4: 1 imported bottle of perfume
 
 ## Design
 
-Everything is in [sales_tax.rb](sales_tax.rb): plain functions and `Data` value objects. Constants at the top hold the tax rules, followed by the data definitions (`Quantity`, `Cents`, `Purchase`, `Charge`). Each input line passes through these functions:
+[sales_tax.rb](sales_tax.rb) uses plain functions and `Data` value objects. Constants hold the tax rules. A `Purchase` describes an item before tax. A `Charge` holds the tax and total for all units. Each `Amount` is a nonnegative `BigDecimal` with at most two decimal places.
 
 | Function | Signature | Job |
 |---|---|---|
 | `parse_line` | String -> Purchase or nil | Read one line. Return nil if it is invalid. |
 | `tax_percent` | Purchase -> Integer | Basic tax plus import duty. |
-| `unit_tax` | Cents Integer -> Cents | Tax on one unit, rounded up to 0.05. |
+| `unit_tax` | Amount, Integer -> Amount | Tax on one unit, rounded up to 0.05. |
 | `charge` | Purchase -> Charge | Tax and total for all units. |
+| `format_money` | Amount -> String | Show exactly two decimal places. |
 | `receipt` | Array of Charge -> String | The printed receipt. |
 | `invalid_lines_message` | Hash of Integer to String -> String | The error report. |
 

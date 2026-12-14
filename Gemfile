@@ -4,6 +4,8 @@ source 'https://rubygems.org'
 
 ruby '>= 3.3'
 
+gem 'bigdecimal'
+
 group :development do
   gem 'filewatcher-cli', '~> 2.0'
 end

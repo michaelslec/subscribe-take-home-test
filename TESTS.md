@@ -37,13 +37,13 @@ Each item needs a decision before its test. Record the decision as an assumption
 
 ### `parse_line`
 
-- [x] `1 music CD at 10.00` gives quantity 1, `:domestic`, `music CD`, 1000¢
-- [x] `12.49` gives 1249¢
+- [x] `1 music CD at 10.00` gives quantity 1, `:domestic`, `music CD` and a price of `10.00`.
+- [x] Read `12.49` as `BigDecimal('12.49')`.
 - [x] `imported box of chocolates` gives `:imported`, and the description loses the word `imported`
-- [x] Parse `15`, `12.5` and `.50` as 1500¢, 1250¢ and 50¢.
+- [x] Parse `15`, `12.5` and `.50` as `15.00`, `12.50` and `0.50`.
 - [x] Recognize `IMPORTED` and preserve the capitalization of `Box of Chocolates`.
 - [x] Collapse extra spaces and tabs in the product name.
-- [x] Return `nil` for invalid quantities or prices and for lines missing a product, `at` or a price.
+- [x] Return `nil` for invalid quantities or prices (including `1e2`) and for lines missing a product, `at` or a price.
 
 ### `tax_percent`
 
@@ -56,14 +56,18 @@ Each item needs a decision before its test. Record the decision as an assumption
 
 ### `unit_tax`
 
-- [x] 10% at the 5¢ boundaries: 49¢, 50¢ and 51¢ give tax 5¢, 5¢ and 10¢
-- [x] 5% rounding: 1125¢ gives tax 60¢ (56.25¢ rounded up)
-- [x] 15% rounding: 4750¢ gives tax 715¢ (712.5¢ rounded up)
+- [x] At 10%, prices of `0.49`, `0.50` and `0.51` give tax of `0.05`, `0.05` and `0.10`.
+- [x] At 5%, tax on `11.25` rounds up from `0.5625` to `0.60`.
+- [x] At 15%, tax on `47.50` rounds up from `7.125` to `7.15`.
 
 ### `charge`
 
-- [x] A domestic music CD at 1000¢ incurs 100¢ tax and costs 1100¢ in total.
-- [x] Rates are added before rounding: imported pen at 30¢ gives tax 5¢, not 10¢
+- [x] A domestic music CD at `10.00` incurs `1.00` tax and costs `11.00` in total.
+- [x] Combine rates before rounding. An imported pen at `0.30` incurs `0.05` tax.
+
+### `format_money`
+
+- [x] Print `100000000000000000.01` with the final cent intact.
 
 ### `receipt`
 
