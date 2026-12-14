@@ -78,7 +78,8 @@ def unit_tax(shelf_price, percent)
 end
 
 # Purchase -> Charge
-# Compute the tax and the tax-included total for a purchase.
+# Round tax before multiplying by quantity so each unit costs the same
+# as it would if bought separately.
 def charge(purchase)
   tax_per_unit = unit_tax(purchase.shelf_price, tax_percent(purchase))
 
@@ -92,7 +93,7 @@ def charge(purchase)
 end
 
 # Array of Charge -> String
-# Print each charge, then the sales taxes and total for all charges.
+# Format each charge, then the sales taxes and total for the basket.
 def receipt(charges)
   money = ->(cents) { format('%d.%02d', *cents.divmod(100)) }
 

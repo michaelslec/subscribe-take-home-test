@@ -3,8 +3,8 @@
 require 'minitest/autorun'
 require 'open3'
 
-# Acceptance tests: one class per kind of purchase, one test per scenario.
-# Each test runs the real program: basket text in, receipt out.
+# Each acceptance test runs the program with one basket and checks
+# the exit status and the expected receipt or error report.
 
 # Run sales_tax.rb with a basket on standard input.
 module Checkout
