@@ -27,6 +27,12 @@ class ParseLineTest < Minitest::Test
     ), parse_line('1 imported box of chocolates at 10.00')
   end
 
+  def test_short_prices
+    assert_equal 15_00, parse_line('1 music CD at 15').shelf_price
+    assert_equal 12_50, parse_line('1 book at 12.5').shelf_price
+    assert_equal 50, parse_line('1 chocolate bar at .50').shelf_price
+  end
+
   def test_import_marker_ignores_capitalization
     assert_equal Purchase.new(
       quantity: 1,
@@ -53,6 +59,9 @@ class ParseLineTest < Minitest::Test
       '1 music CD at -14.99',  # negative price
       '1 music CD at abc',     # non-number price
       '1 music CD at 12.499',  # sub-cent price
+      '1 music CD at 12.',     # decimal point without cents
+      '1 music CD at .',       # decimal point alone
+      '1 music CD at',         # no price
       '1 music CD 14.99',      # no "at"
       '1 at 14.99',            # missing product name
       '1 imported at 14.99',   # only the import marker
