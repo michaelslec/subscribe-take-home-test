@@ -202,4 +202,12 @@ class BasketInputTest < Minitest::Test
       Total: 29.50
     RECEIPT
   end
+
+  def test_large_amounts_keep_exact_cents
+    assert_checkout "1000000 imported bottle of perfume at 100000000000000000.01\n", <<~RECEIPT
+      1000000 imported bottle of perfume: 115000000000000000060000.00
+      Sales Taxes: 15000000000000000050000.00
+      Total: 115000000000000000060000.00
+    RECEIPT
+  end
 end
