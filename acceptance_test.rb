@@ -193,6 +193,14 @@ class BasketInputTest < Minitest::Test
     RECEIPT
   end
 
+  def test_requires_lowercase_at
+    assert_rejected "1 book AT 12.49\n", <<~ERROR
+      Error: 1 invalid line
+      Each line must be "<quantity> <product> at <price>", with a quantity of 1 or more and a price like 12.49.
+      Line 1: 1 book AT 12.49
+    ERROR
+  end
+
   def test_accepts_short_prices
     assert_checkout "1 music CD at 15\n1 book at 12.5\n1 chocolate bar at .50\n", <<~RECEIPT
       1 music CD: 16.50
