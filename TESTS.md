@@ -44,10 +44,10 @@ Each item needs a decision before its test. Record the decision as an assumption
 - [x] 10% on 1000¢ gives tax 100¢
 - [x] 0% at 1249¢: tax stays 0¢, not rounded up to 5¢
 - [x] 10% at the 5¢ boundaries: 49¢, 50¢ and 51¢ give tax 5¢, 5¢ and 10¢
-- [ ] 5% rounding: 1125¢ gives tax 60¢ (56.25¢ rounded up)
-- [ ] 15% rounding: 4750¢ gives tax 715¢ (712.5¢ rounded up)
-- [ ] Rates are added before rounding: imported pen at 30¢ gives tax 5¢, not 10¢
-- [ ] Rounding happens per unit: 3 × 1125¢ at 5% gives tax 180¢, not 170¢
+- [x] 5% rounding: 1125¢ gives tax 60¢ (56.25¢ rounded up)
+- [x] 15% rounding: 4750¢ gives tax 715¢ (712.5¢ rounded up)
+- [x] Rates are added before rounding: imported pen at 30¢ gives tax 5¢, not 10¢
+- [x] Rounding happens per unit: 3 × 1125¢ at 5% gives tax 180¢, not 170¢ (covered by `ImportedPurchaseTest#test_several_units`)
 - [ ] Exempt names match whole words: `book cover` is taxed at 10%
 
 ### `receipt`

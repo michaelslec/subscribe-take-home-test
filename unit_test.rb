@@ -64,6 +64,14 @@ class UnitTaxTest < Minitest::Test
     assert_equal 5, unit_tax(50, 10)
     assert_equal 10, unit_tax(51, 10)
   end
+
+  def test_rounds_up_import_duty
+    assert_equal 60, unit_tax(11_25, 5)
+  end
+
+  def test_rounds_up_combined_rate
+    assert_equal 7_15, unit_tax(47_50, 15)
+  end
 end
 
 class ChargeTest < Minitest::Test
@@ -73,6 +81,12 @@ class ChargeTest < Minitest::Test
     assert_equal Charge.new(
       quantity: 1, import_status: :domestic, description: 'music CD', tax: 1_00, total: 11_00
     ), charge(music_cd)
+  end
+
+  def test_adds_rates_before_rounding
+    pen = Purchase.new(quantity: 1, import_status: :imported, description: 'pen', shelf_price: 30)
+
+    assert_equal 5, charge(pen).tax
   end
 end
 
