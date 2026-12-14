@@ -193,6 +193,14 @@ class BasketInputTest < Minitest::Test
     RECEIPT
   end
 
+  def test_imported_inside_the_product_name_does_not_add_duty
+    assert_checkout "1 case for imported CDs at 10.00\n", <<~RECEIPT
+      1 case for imported CDs: 11.00
+      Sales Taxes: 1.00
+      Total: 11.00
+    RECEIPT
+  end
+
   def test_requires_lowercase_at
     assert_rejected "1 book AT 12.49\n", <<~ERROR
       Error: 1 invalid line

@@ -23,6 +23,7 @@ Each item needs a decision before its test. Record the decision as an assumption
 
 - [x] Product names ignore capitalization: `1 Book at 12.49` is exempt, and the receipt keeps `Book`
 - [x] The import marker ignores capitalization: `1 Imported book at 10.00` is imported, and the receipt prints `imported`
+- [x] `1 case for imported CDs at 10.00` keeps `imported` in the name and pays only `1.00` basic tax.
 - [x] Only lowercase `at` separates the product and price. Reject `1 book AT 12.49` with no receipt.
 - [x] Extra spaces and tabs between words
 - [x] Blank lines and a missing final newline
