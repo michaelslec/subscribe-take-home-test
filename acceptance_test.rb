@@ -66,3 +66,15 @@ class BuyOneImportedExemptItemTest < Minitest::Test
     RECEIPT
   end
 end
+
+class BuyOneImportedTaxableItemTest < Minitest::Test
+  include Checkout
+
+  def test_basic_tax_and_import_duty_combine
+    assert_checkout "1 imported bottle of perfume at 47.50\n", <<~RECEIPT
+      1 imported bottle of perfume: 54.65
+      Sales Taxes: 7.15
+      Total: 54.65
+    RECEIPT
+  end
+end
