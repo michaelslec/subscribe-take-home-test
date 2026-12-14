@@ -101,6 +101,18 @@ def receipt(charges)
   lines.map { |line| "#{line}\n" }.join
 end
 
+# Hash of Integer to String -> String
+# The error report for invalid lines, keyed by line number.
+def invalid_lines_message(bad_lines)
+  count = bad_lines.size
+  [
+    "Error: #{count} invalid #{count == 1 ? 'line' : 'lines'}",
+    'Each line must be "<quantity> <product> at <price>", ' \
+    'with a quantity of 1 or more and a price like 12.49.',
+    *bad_lines.map { |number, text| "Line #{number}: #{text}" }
+  ].join("\n")
+end
+
 if __FILE__ == $PROGRAM_NAME
   lines = $stdin.each_line(chomp: true).with_index(1).to_h { |text, number| [number, text] }
   lines = lines.reject { |_number, text| text.strip.empty? }
@@ -108,10 +120,7 @@ if __FILE__ == $PROGRAM_NAME
   purchases = lines.transform_values { |text| parse_line(text) }
   bad_lines = lines.select { |number, _text| purchases[number].nil? }
   unless bad_lines.empty?
-    warn "Error: #{bad_lines.size} invalid #{bad_lines.size == 1 ? 'line' : 'lines'}"
-    warn 'Each line must be "<quantity> <product> at <price>", ' \
-         'with a quantity of 1 or more and a price like 12.49.'
-    bad_lines.each { |number, text| warn "Line #{number}: #{text}" }
+    warn invalid_lines_message(bad_lines)
     exit 1
   end
 

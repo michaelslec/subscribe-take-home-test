@@ -129,3 +129,13 @@ class ReceiptTest < Minitest::Test
     RECEIPT
   end
 end
+
+class InvalidLinesMessageTest < Minitest::Test
+  def test_one_invalid_line
+    assert_equal <<~MESSAGE.chomp, invalid_lines_message({ 3 => 'foo' })
+      Error: 1 invalid line
+      Each line must be "<quantity> <product> at <price>", with a quantity of 1 or more and a price like 12.49.
+      Line 3: foo
+    MESSAGE
+  end
+end
