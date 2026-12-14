@@ -2,8 +2,8 @@
 
 Add a line when you think of a case. Tick it when its test passes. Delete it when it no longer matters.
 
-- **Acceptance** (`acceptance_test.rb`): tests the whole system, from basket text in to receipt out. One class per kind of purchase, one test per scenario.
-- **Unit** (`unit_test.rb`): tests one function in the sequence `parse_line`, `charge`, `receipt`. One class per function.
+- Acceptance tests in `acceptance_test.rb` check the exit status and the receipt or error report for each basket.
+- Unit tests in `unit_test.rb` check one function per test class.
 
 ## Acceptance
 
@@ -12,8 +12,8 @@ Add a line when you think of a case. Tick it when its test passes. Delete it whe
 - [x] Exempt item at 0%: `1 book at 12.49` gives `12.49`, tax `0.00`
 - [x] Imported exempt item at 5%: `1 imported box of chocolates at 10.00` gives `10.50`, tax `0.50`
 - [x] Imported taxable item at 15%: `1 imported bottle of perfume at 47.50` gives `54.65`, tax `7.15`
-- [x] Quantity rounds per unit: `3 imported boxes of chocolates at 11.25` gives `35.55`, tax `1.80`
-- [x] Sample basket 1
+- [x] Round tax per unit. Three imported boxes of chocolates at `11.25` cost `35.55`, including `1.80` tax.
+- [x] Sample basket 1 keeps the leading zero in `0.85` for the chocolate bar
 - [x] Sample basket 2
 - [x] Sample basket 3
 
@@ -21,15 +21,15 @@ Add a line when you think of a case. Tick it when its test passes. Delete it whe
 
 Each item needs a decision before its test. Record the decision as an assumption in the README.
 
-- [x] Product names ignore capitalization: `1 Book at 12.49` is exempt, and the receipt keeps `Book`
-- [x] The import marker ignores capitalization: `1 Imported book at 10.00` is imported, and the receipt prints `imported`
+- [x] Match `Book` and `IMPORTED Box of Chocolates` regardless of case. Print `Book` and `imported Box of Chocolates`.
 - [x] `1 case for imported CDs at 10.00` keeps `imported` in the name and pays only `1.00` basic tax.
 - [x] Only lowercase `at` separates the product and price. Reject `1 book AT 12.49` with no receipt.
 - [x] Extra spaces and tabs between words
 - [x] Blank lines and a missing final newline
-- [x] Prices without two decimal places: `12`, `12.5`, `.50`
+- [x] Accept short prices `15`, `12.5` and `.50`
 - [x] Leading zeros in prices are decimal: `010.00` and `1.08` total `11.08` for exempt items
-- [x] Invalid lines: no `at`, no quantity, negative or non-numeric values
+- [x] Report both invalid lines (zero quantity and missing `at <price>`) and print no receipt.
+- [x] Count blank lines when reporting the line number of an error.
 - [x] Empty basket prints `Sales Taxes: 0.00` and `Total: 0.00`
 - [x] Large quantities and prices keep exact cents
 
@@ -40,22 +40,36 @@ Each item needs a decision before its test. Record the decision as an assumption
 - [x] `1 music CD at 10.00` gives quantity 1, `:domestic`, `music CD`, 1000¢
 - [x] `12.49` gives 1249¢
 - [x] `imported box of chocolates` gives `:imported`, and the description loses the word `imported`
+- [x] Parse `15`, `12.5` and `.50` as 1500¢, 1250¢ and 50¢.
+- [x] Recognize `IMPORTED` and preserve the capitalization of `Box of Chocolates`.
+- [x] Collapse extra spaces and tabs in the product name.
+- [x] Return `nil` for invalid quantities or prices and for lines missing a product, `at` or a price.
 
-### `charge`
+### `tax_percent`
 
-- [x] 10% on 1000¢ gives tax 100¢
-- [x] 0% at 1249¢: tax stays 0¢, not rounded up to 5¢
+- [x] A domestic `book` is exempt (0%).
+- [x] `Book` is also exempt (0%).
+- [x] A domestic `music CD` pays 10%.
+- [x] An imported `box of chocolates` pays 5%.
+- [x] An imported `bottle of perfume` pays 15%.
+- [x] Exemptions match the whole description. A `book cover` pays 10%.
+
+### `unit_tax`
+
 - [x] 10% at the 5¢ boundaries: 49¢, 50¢ and 51¢ give tax 5¢, 5¢ and 10¢
 - [x] 5% rounding: 1125¢ gives tax 60¢ (56.25¢ rounded up)
 - [x] 15% rounding: 4750¢ gives tax 715¢ (712.5¢ rounded up)
+
+### `charge`
+
+- [x] A domestic music CD at 1000¢ incurs 100¢ tax and costs 1100¢ in total.
 - [x] Rates are added before rounding: imported pen at 30¢ gives tax 5¢, not 10¢
-- [x] Rounding happens per unit: 3 × 1125¢ at 5% gives tax 180¢, not 170¢ (covered by `ImportedPurchaseTest#test_several_units`)
-- [x] Exempt names match whole words: `book cover` is taxed at 10%
 
 ### `receipt`
 
 - [x] One charge gives the item line, `Sales Taxes:` and `Total:`
-- [ ] Amounts under $1 keep the leading zero: 85¢ prints as `0.85`
+- [x] An imported charge includes `imported` before the product name.
 
-## Open questions
+### `invalid_lines_message`
 
+- [x] One invalid line produces `Error: 1 invalid line` and includes the original line number and text.
