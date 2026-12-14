@@ -183,4 +183,13 @@ class BasketInputTest < Minitest::Test
       Total: 26.99
     RECEIPT
   end
+
+  def test_ignores_capitalization_when_matching
+    assert_checkout "1 Book at 12.49\n1 IMPORTED Box of Chocolates at 10.00\n", <<~RECEIPT
+      1 Book: 12.49
+      1 imported Box of Chocolates: 10.50
+      Sales Taxes: 0.50
+      Total: 22.99
+    RECEIPT
+  end
 end
