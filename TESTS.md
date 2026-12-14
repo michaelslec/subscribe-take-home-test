@@ -1,0 +1,46 @@
+# Test list
+
+Add a line when you think of a case. Tick it when its test passes. Delete it when it no longer matters.
+
+- **Acceptance** (`acceptance_test.rb`): tests the whole system, from basket text in to receipt out. One class per scenario.
+- **Unit** (`unit_test.rb`): tests one function in the sequence `parse_line`, `charge`, `receipt`. One class per function.
+
+## Acceptance
+
+- [x] One domestic taxable item at 10%, no rounding: `1 music CD at 10.00` gives `11.00`, tax `1.00`
+- [ ] Tax rounds up to 5¢: `1 music CD at 14.99` gives `16.49`, tax `1.50`
+- [ ] Exempt item at 0%: `1 book at 12.49` gives `12.49`, tax `0.00`
+- [ ] Imported exempt item at 5%: `1 imported box of chocolates at 10.00` gives `10.50`, tax `0.50`
+- [ ] Imported taxable item at 15%: `1 imported bottle of perfume at 47.50` gives `54.65`, tax `7.15`
+- [ ] Quantity rounds per unit: `3 imported boxes of chocolates at 11.25` gives `35.55`, tax `1.80`
+- [ ] Sample basket 1
+- [ ] Sample basket 2
+- [ ] Sample basket 3
+
+## Unit
+
+### `parse_line`
+
+- [x] `1 music CD at 10.00` gives quantity 1, `:domestic`, `music CD`, 1000¢
+- [x] `12.49` gives 1249¢
+- [ ] `imported box of chocolates` gives `:imported`, and the description loses the word `imported`
+
+### `charge`
+
+- [x] 10% on 1000¢ gives tax 100¢
+- [ ] 0% at 1249¢: tax stays 0¢, not rounded up to 5¢
+- [ ] 10% at the 5¢ boundaries: 49¢, 50¢ and 51¢ give tax 5¢, 5¢ and 10¢
+- [ ] 5% rounding: 1125¢ gives tax 60¢ (56.25¢ rounded up)
+- [ ] 15% rounding: 4750¢ gives tax 715¢ (712.5¢ rounded up)
+- [ ] Rates are added before rounding: imported pen at 30¢ gives tax 5¢, not 10¢
+- [ ] Rounding happens per unit: 3 × 1125¢ at 5% gives tax 180¢, not 170¢
+- [ ] Exempt names match whole words: `book cover` is taxed at 10%
+
+### `receipt`
+
+- [x] One charge gives the item line, `Sales Taxes:` and `Total:`
+- [ ] Amounts under $1 keep the leading zero: 85¢ prints as `0.85`
+
+## Open questions
+
+- Does `book cover` count as a book? (This list assumes it doesn't.)
