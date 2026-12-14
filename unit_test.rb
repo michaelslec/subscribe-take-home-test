@@ -70,6 +70,12 @@ class TaxPercentTest < Minitest::Test
 
     assert_equal 15, tax_percent(perfume)
   end
+
+  def test_exempt_name_must_match_whole_description
+    cover = Purchase.new(quantity: 1, import_status: :domestic, description: 'book cover', shelf_price: 5_00)
+
+    assert_equal 10, tax_percent(cover)
+  end
 end
 
 class UnitTaxTest < Minitest::Test

@@ -48,7 +48,7 @@ Each item needs a decision before its test. Record the decision as an assumption
 - [x] 15% rounding: 4750¢ gives tax 715¢ (712.5¢ rounded up)
 - [x] Rates are added before rounding: imported pen at 30¢ gives tax 5¢, not 10¢
 - [x] Rounding happens per unit: 3 × 1125¢ at 5% gives tax 180¢, not 170¢ (covered by `ImportedPurchaseTest#test_several_units`)
-- [ ] Exempt names match whole words: `book cover` is taxed at 10%
+- [x] Exempt names match whole words: `book cover` is taxed at 10%
 
 ### `receipt`
 
@@ -57,5 +57,3 @@ Each item needs a decision before its test. Record the decision as an assumption
 
 ## Open questions
 
-- Does `book cover` count as a book? (This list assumes it doesn't.)
-- Should an invalid line stop the whole receipt, or only skip that line? What does the error message say?
